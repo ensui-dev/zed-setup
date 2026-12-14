@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+    cat << USAGE
+Usage: zed-clean [OPTIONS]
+
+Remove Zed hang traces, old logs, crash dumps, and temporary cache files
+to preserve disk space under the 42 home quota.
+
+Options:
+  -h, --help     Show this help message and exit
+USAGE
+    exit 0
+fi
+
 BEFORE=$(du -sh ~/.local/share/zed 2>/dev/null | cut -f1)
 rm -rf ~/.local/share/zed/hang_traces/* \
        ~/.local/share/zed/logs/* \
