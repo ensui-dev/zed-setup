@@ -113,7 +113,8 @@
     "default_width": 260,
     "indent_size": 16,
     "auto_reveal_entries": true,
-    "auto_fold_dirs": false
+    "auto_fold_dirs": false,
+    "hide_hidden": false
   },
   "git_panel": {
     "dock": "left"
