@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Debug C/C++ Binary (GDB)",
+    "adapter": "GDB",
+    "request": "launch",
+    "program": "${ZED_WORKTREE_ROOT}/a.out",
+    "args": [],
+    "cwd": "${ZED_WORKTREE_ROOT}"
+  }
+]
