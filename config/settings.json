@@ -114,7 +114,8 @@
     "indent_size": 16,
     "auto_reveal_entries": true,
     "auto_fold_dirs": false,
-    "hide_hidden": false
+    "hide_hidden": false,
+    "hide_gitignore": false
   },
   "git_panel": {
     "dock": "left"
@@ -147,5 +148,9 @@
     "coloring": "indent_aware"
   },
   "colorize_brackets": true,
-  "show_whitespaces": "selection"
+  "show_whitespaces": "selection",
+  "file_scan_exclusions": [
+    "**/.DS_Store",
+    "**/Thumbs.db"
+  ]
 }
