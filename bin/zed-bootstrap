@@ -5,8 +5,9 @@ if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
     cat << USAGE
 Usage: zed-bootstrap [OPTIONS]
 
-Download and install Zed, patch the .desktop launcher for native X11 rendering,
-and deploy all settings, keybindings, tasks, snippets, and helper scripts.
+Download and install Zed, build inject_42h (in /tmp to preserve home quota),
+patch the .desktop launcher for native X11 rendering, and deploy all settings,
+keybindings, tasks, snippets, and helper scripts.
 
 Options:
   -h, --help     Show this help message and exit
@@ -16,10 +17,19 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-echo "[1/3] Installing Zed..."
+echo "[1/4] Installing Zed..."
 curl -f https://zed.dev/install.sh | sh
 
-echo "[2/3] Deploying Zed configs, snippets, desktop file, and scripts..."
+echo "[2/4] Building inject_42h in /tmp..."
+mkdir -p ~/.local/bin
+rm -rf /tmp/inject_src /tmp/inject_build /tmp/cargo_tmp
+git clone git@github.com:DavidLee18/inject_42h.git /tmp/inject_src
+CARGO_HOME=/tmp/cargo_tmp cargo install --locked --path /tmp/inject_src --root /tmp/inject_build
+cp /tmp/inject_build/bin/inject_42h ~/.local/bin/inject_42h
+chmod +x ~/.local/bin/inject_42h
+rm -rf /tmp/inject_src /tmp/inject_build /tmp/cargo_tmp
+
+echo "[3/4] Deploying Zed configs, snippets, desktop file, and scripts..."
 cd "$SCRIPT_DIR" && ./install.sh
 
-echo "[3/3] Done! Launch with 'zed'."
+echo "[4/4] Done! Launch with 'zed'."

@@ -4,9 +4,24 @@
     "bindings": {
       "f1": "zed::OpenKeymap",
       "alt-/": "zed::OpenKeymap",
-      "alt-n": ["task::Spawn", { "task_name": "42: Norminette (Current Directory)" }],
-      "alt-m": ["task::Spawn", { "task_name": "Make: Build" }],
-      "alt-c": ["task::Spawn", { "task_name": "42: Pre-Eval Check (42check)" }],
+      "alt-n": [
+        "task::Spawn",
+        {
+          "task_name": "42: Norminette (Current Directory)"
+        }
+      ],
+      "alt-m": [
+        "task::Spawn",
+        {
+          "task_name": "Make: Build"
+        }
+      ],
+      "alt-c": [
+        "task::Spawn",
+        {
+          "task_name": "42: Pre-Eval Check (42check)"
+        }
+      ],
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
@@ -16,9 +31,15 @@
   {
     "context": "Editor",
     "bindings": {
-      "ctrl-d": ["editor::SelectNext", { "replace_newest": false }],
+      "ctrl-d": [
+        "editor::SelectNext",
+        {
+          "replace_newest": false
+        }
+      ],
       "alt-up": "editor::MoveLineUp",
-      "alt-down": "editor::MoveLineDown"
+      "alt-down": "editor::MoveLineDown",
+      "alt-o": "editor::SwitchSourceHeader"
     }
   }
 ]
