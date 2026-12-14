@@ -1,0 +1,27 @@
+{
+  "Header Guard": {
+    "prefix": "guard",
+    "body": [
+      "#ifndef ${1:HEADER_H}",
+      "# define ${1:HEADER_H}",
+      "",
+      "$0",
+      "",
+      "#endif"
+    ],
+    "description": "42 Norm-compliant header guard"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": [
+      "int\tmain(int argc, char **argv)",
+      "{",
+      "\t(void)argc;",
+      "\t(void)argv;",
+      "\t$0",
+      "\treturn (0);",
+      "}"
+    ],
+    "description": "42 Norm-compliant main"
+  }
+}

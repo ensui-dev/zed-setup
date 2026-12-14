@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+BEFORE=$(du -sh ~/.local/share/zed 2>/dev/null | cut -f1)
+rm -rf ~/.local/share/zed/hang_traces/* \
+       ~/.local/share/zed/logs/* \
+       ~/.local/share/zed/crashes/* \
+       ~/.cache/zed/* 2>/dev/null
+AFTER=$(du -sh ~/.local/share/zed 2>/dev/null | cut -f1)
+echo "Cleaned Zed logs/traces (${BEFORE:-0B} -> ${AFTER:-0B})"

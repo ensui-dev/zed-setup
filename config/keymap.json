@@ -1,0 +1,11 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "f1": "zed::OpenKeymap",
+      "alt-/": "zed::OpenKeymap",
+      "alt-n": ["task::Spawn", { "task_name": "42: Norminette (Current Directory)" }],
+      "alt-m": ["task::Spawn", { "task_name": "Make: Build" }]
+    }
+  }
+]
