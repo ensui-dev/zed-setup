@@ -1,4 +1,5 @@
 [Desktop Entry]
+StartupWMClass=dev.zed.Zed
 Version=1.0
 Type=Application
 Name=Zed
